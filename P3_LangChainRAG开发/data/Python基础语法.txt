@@ -1,0 +1,212 @@
+﻿Python 基础语法汇总（适合新手查阅，精简实用版）
+
+一、基础规则
+缩进
+Python 使用4 个空格缩进代表代码块，不能混用 Tab 与空格；缩进错误直接报错。
+python
+运行
+if 1 > 0:
+    print("正确缩进")
+注释
+python
+运行
+# 单行注释
+"""
+多行字符串注释
+用于说明文档
+"""
+语句分隔
+一行一条语句；一行多语句可用 ;（不推荐）；长语句末尾 \ 换行。
+
+二、变量与数据类型
+1. 变量定义
+无需声明类型，直接赋值；命名规则：字母 / 数字 /_，不能数字开头，区分大小写，禁止关键字。
+python
+运行
+a = 10
+name = "test"
+is_ok = True
+2. 常用基础类型
+表格
+类型	示例
+int 整数	100, -5
+float 浮点数	3.14
+bool 布尔	True / False（首字母大写）
+str 字符串	"abc" / 'abc' / """多行文本"""
+list 列表	[1,2,3] 可变
+tuple 元组	(1,2,3) 不可变
+dict 字典	{"key": 值}
+set 集合	{1,2,3} 去重、无序
+3. 类型转换
+python
+运行
+int("123")
+str(666)
+float("3.14")
+list((1,2,3))
+
+三、运算符
+1. 算术运算符
++ - * / //(整除) %(取余) **(幂)
+python
+运行
+print(7 // 2)   # 3
+print(7 % 2)    # 1
+print(2 ** 3)   # 8
+2. 比较运算符
+> < >= <= == !=
+结果为布尔值 True/False
+3. 逻辑运算符
+and or not
+python
+运行
+print(1>0 and 2<5)
+print(not 3>10)
+4. 成员运算符
+in / not in
+python
+运行
+"a" in "abc"
+5 in [1,2,3]
+
+四、字符串常用操作
+python
+运行
+s = "Hello Python"
+s[0]            # 索引取值 H
+s[-1]           # 最后字符 n
+s[0:5]          # 切片 Hello
+s.replace("Hello","Hi")
+s.split(" ")    # 分割成列表
+s.strip()       # 去除首尾空格
+f"数值：{100}"  # f-string格式化（推荐）
+
+五、容器：列表、元组、字典、集合
+列表 list []
+python
+运行
+lst = [10,20,30]
+lst.append(40)      # 尾部添加
+lst.pop()           # 删除末尾元素
+lst[0] = 99         # 修改元素
+元组 tuple ()
+不可修改，适合存放固定数据
+python
+运行
+t = (1,2,3)
+字典 dict {}
+键 key 必须不可变（字符串、数字、元组）
+python
+运行
+d = {"name":"张三","age":20}
+print(d["name"])
+d["age"] = 21        # 修改
+d.get("name")        # 取值，不存在不报错
+d.keys() d.values() d.items()
+集合 set {}
+自动去重，交集、并集运算
+python
+运行
+s = {1,1,2,3}
+s.add(4)
+
+六、条件判断 if /elif/else
+python
+运行
+score = 80
+if score >= 90:
+    print("优秀")
+elif score >=60:
+    print("及格")
+else:
+    print("不及格")
+三元表达式
+python
+运行
+res = "合格" if score >=60 else "不合格"
+
+七、循环语句
+1. for 循环
+python
+运行
+# 遍历序列
+for i in range(5):   # 0,1,2,3,4
+    print(i)
+
+# 遍历列表
+for item in [10,20,30]:
+    print(item)
+2. while 循环
+python
+运行
+i = 0
+while i < 5:
+    print(i)
+    i += 1
+循环控制：
+break 直接跳出循环
+continue 跳过本次，进入下一轮
+
+八、函数 def
+python
+运行
+# 定义函数
+def add(a, b):
+    return a + b
+
+# 调用
+res = add(3,5)
+print(res)
+参数：位置参数、默认参数
+python
+运行
+def func(x, y=10):
+    pass
+return 返回结果；无 return 默认返回None
+
+九、异常捕获 try-except
+python
+运行
+try:
+    num = int(input())
+except ValueError:
+    print("输入不是数字")
+finally:
+    print("始终执行")
+    
+十、文件读写
+python
+运行
+# 读取文件
+with open("test.txt","r",encoding="utf-8") as f:
+    text = f.read()
+
+# 写入文件 w覆盖 / a追加
+with open("test.txt","w",encoding="utf-8") as f:
+    f.write("写入内容")
+with 语法会自动关闭文件，推荐使用
+
+十一、导入模块
+python
+运行
+import math
+import math as m
+from math import sqrt
+
+print(math.sqrt(16))
+
+十二、常用内置函数
+python
+运行
+len()   # 获取长度
+max() min() sum()
+range()
+input() print()
+type()  # 查看类型
+isinstance() # 判断类型
+
+十三、补充重要基础知识点
+空值：None，不等于 0、空字符串
+布尔判定：0、""、[]、{}、None 视为假
+切片通用写法 [start:end:step]
+字符串不可直接修改，只能重新生成
